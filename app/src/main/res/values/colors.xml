@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Color: Biru Medis ObatKu -->
+    <color name="primary_obatku">#196EB0</color>
+
+    <!-- Secondary Color: Putih Container -->
+    <color name="secondary_obatku">#FFFFFF</color>
+
+    <!-- Background Color: Abu-abu Terang -->
+    <color name="bg_obatku">#EBEBEB</color>
+
+    <!-- Text Colors -->
+    <color name="text_dark">#1E293B</color>
+    <color name="text_black">#000000</color>
+    <color name="text_white">#FFFFFF</color>
+</resources>

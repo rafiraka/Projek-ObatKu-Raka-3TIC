@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_obatku"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/primary_obatku"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        app:titleTextColor="@color/text_white"
+        app:subtitleTextColor="@color/text_white" />
+
+    <!-- Container Tombol Navigasi Fragment -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnFragment1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="@color/primary_obatku"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="Fragment 1"
+                android:textColor="@color/text_white" />
+
+            <Button
+                android:id="@+id/btnFragment2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="@color/primary_obatku"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="Fragment 2"
+                android:textColor="@color/text_white" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnFragment3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="@color/primary_obatku"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="Fragment 3"
+                android:textColor="@color/text_white" />
+
+            <Button
+                android:id="@+id/btnFragment4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="@color/primary_obatku"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="Fragment 4"
+                android:textColor="@color/text_white" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Tempat Menampilkan Fragment -->
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</LinearLayout>
