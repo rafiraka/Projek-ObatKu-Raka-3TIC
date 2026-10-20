@@ -1,35 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_obatku"
+    android:background="#EBEBEB"
+    android:orientation="vertical"
     tools:context=".More.MoreFragment">
 
-    <!-- AppBarLayout & Toolbar ObatKu -->
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appBarLayout"
+    <!-- Toolbar Atas -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+        android:layout_height="?attr/actionBarSize"
+        android:background="#196EB0"
+        app:title="Riwayat Minum Obat"
+        app:titleTextColor="#FFFFFF" />
 
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar"
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/primary_obatku"
-            app:layout_scrollFlags="scroll|enterAlways"
-            app:titleTextColor="@color/text_white" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-    </com.google.android.material.appbar.AppBarLayout>
+            <!-- Baris Judul & Tombol Hapus Semua -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-    <!-- ListView untuk Menampilkan Daftar Data -->
-    <ListView
-        android:id="@+id/listViewItems"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="Obat Yang Sudah Diminum"
+                    android:textColor="#196EB0"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+                <Button
+                    android:id="@+id/btnClearRiwayat"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:text="Hapus Semua"
+                    android:textColor="#D32F2F"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <!-- Container Daftar Riwayat -->
+            <LinearLayout
+                android:id="@+id/containerRiwayatList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

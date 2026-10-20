@@ -17,7 +17,7 @@
         app:title="Home ObatKu"
         app:titleTextColor="#FFFFFF" />
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -82,10 +82,28 @@
                 android:layout_marginTop="24dp"
                 android:backgroundTint="#D32F2F"
                 android:padding="12dp"
-                android:text="LOG OUT"
+                android:text="LOGOUT"
                 android:textColor="#FFFFFF"
                 android:textStyle="bold" />
 
+            <!-- Judul Daftar Obat Tersimpan -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Daftar Obat Saya"
+                android:textColor="#196EB0"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Container/ListView untuk menampilkan obat tersimpan -->
+            <LinearLayout
+                android:id="@+id/containerObatList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>
