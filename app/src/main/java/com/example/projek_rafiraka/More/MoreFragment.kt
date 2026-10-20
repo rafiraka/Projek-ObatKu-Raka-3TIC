@@ -74,7 +74,7 @@ class MoreFragment : Fragment() {
 
         if (jsonArray.length() == 0) {
             val tvEmpty = TextView(requireContext())
-            tvEmpty.text = "Belum ada riwayat obat yang diminum."
+            tvEmpty.text = "Belum ada riwayat Obat yang diminum."
             tvEmpty.textSize = 14f
             tvEmpty.setPadding(0, 16, 0, 16)
             binding.containerRiwayatList.addView(tvEmpty)
