@@ -15,13 +15,13 @@ class DetailActivity : AppCompatActivity() {
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Konfigurasi Toolbar Kustom agar menampilkan judul dan tombol kembali
+        // Konfigurasi Toolbar Kustom agar menampilkan judul & subtitle yang sesuai
         setSupportActionBar(binding.toolbarDetail)
         supportActionBar?.apply {
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
-            title = "Activity Detail"
-            subtitle = "Ini adalah subtitle"
+            title = "Informasi Aplikasi"
+            subtitle = "Panduan & Ketentuan Penggunaan ObatKu"
         }
 
         // Aksi klik tombol panah kembali pada Toolbar

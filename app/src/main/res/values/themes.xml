@@ -4,5 +4,6 @@
         <item name="colorPrimary">@color/primary_obatku</item>
         <item name="colorOnPrimary">@color/text_white</item>
         <item name="android:windowBackground">@color/bg_obatku</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
     </style>
 </resources>

@@ -7,7 +7,7 @@ import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.example.projek_rafiraka.HalamanLogin
+import com.example.projek_rafiraka.LoginActivity
 import com.example.projek_rafiraka.R
 import com.example.projek_rafiraka.databinding.ActivitySixthBinding
 
@@ -86,7 +86,7 @@ class SixthActivity : AppCompatActivity() {
                 sharedPref.edit().clear().apply()
 
                 // Kembali ke HalamanLogin sambil membersihkan seluruh back stack
-                val intent = Intent(this, HalamanLogin::class.java)
+                val intent = Intent(this, LoginActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
                 finish()

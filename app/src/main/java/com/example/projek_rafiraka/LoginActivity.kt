@@ -7,7 +7,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.projek_rafiraka.databinding.ActivityHalamanLoginBinding
 
-class HalamanLogin : AppCompatActivity() {
+class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityHalamanLoginBinding
 
@@ -31,7 +31,7 @@ class HalamanLogin : AppCompatActivity() {
                 editor.apply()
 
                 // Diarahkan ke BaseActivity (bukan MainActivity lagi)
-                val intent = Intent(this, BaseActivity::class.java)
+                val intent = Intent(this, MainActivity::class.java)
                 intent.putExtra("nama", username)
                 startActivity(intent)
                 finish()

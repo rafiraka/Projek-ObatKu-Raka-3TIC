@@ -23,7 +23,7 @@ class SplashActivity : AppCompatActivity() {
             val isLoggedIn = sharedPref.getBoolean("isLoggedIn", false)
 
             // Menggunakan ekspresi 'if' ringkas sesuai modul Pertemuan 7
-            val targetClass = if (isLoggedIn) BaseActivity::class.java else HalamanLogin::class.java
+            val targetClass = if (isLoggedIn) MainActivity::class.java else LoginActivity::class.java
             val intent = Intent(this, targetClass)
 
             if (isLoggedIn) {

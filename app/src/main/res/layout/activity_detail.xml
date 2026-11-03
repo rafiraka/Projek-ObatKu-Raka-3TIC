@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#EBEBEB"
-    tools:context=".Home.DetailActivity">
+    tools:context=".Home.DetailActivity"
+    android:fontFamily="@font/plus_jakarta_sans_bold">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,13 +21,15 @@
             android:background="#196EB0"
             app:navigationIcon="?attr/homeAsUpIndicator"
             app:title="Activity Detail"
-            app:titleTextColor="#FFFFFF" />
+            app:titleTextColor="#FFFFFF"
+            android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:fontFamily="@font/plus_jakarta_sans_bold">
 
             <!-- Banner / Header Gambar Obat -->
             <ImageView
@@ -36,7 +39,8 @@
                 android:adjustViewBounds="true"
                 android:contentDescription="Logo ObatKu"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_logo_obatku" />
+                android:src="@drawable/ic_logo_obatku"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <!-- Judul Banner Utama -->
             <TextView
@@ -49,7 +53,8 @@
                 android:text="Panduan &amp; Pengetahuan Penggunaan Obat"
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <!-- Konten Penjelasan Edukasi Obat -->
             <LinearLayout
@@ -58,7 +63,8 @@
                 android:layout_marginTop="8dp"
                 android:background="#FFFFFF"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="16dp"
+                android:fontFamily="@font/plus_jakarta_sans_bold">
 
                 <TextView
                     android:id="@+id/tvPengertianObat"
@@ -67,7 +73,8 @@
                     android:lineSpacingExtra="4dp"
                     android:text="Obat adalah bahan atau paduan bahan, termasuk produk biologi yang digunakan untuk mempengaruhi atau menyelidiki sistem fisiologi atau keadaan patologi dalam rangka penetapan diagnosis, pencegahan, penyembuhan, pemulihan, dan peningkatan kesehatan."
                     android:textColor="#000000"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
                 <TextView
                     android:layout_width="match_parent"
@@ -76,7 +83,8 @@
                     android:text="Prinsip Penggunaan Obat yang Benar (5T):"
                     android:textColor="#196EB0"
                     android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
                 <TextView
                     android:id="@+id/tvPrinsipObat"
@@ -86,7 +94,8 @@
                     android:lineSpacingExtra="4dp"
                     android:text="1. Tepat Obat: Memilih obat yang sesuai dengan penyakit.\n2. Tepat Dosis: Dosis tidak boleh berlebih atau kurang.\n3. Tepat Waktu: Mengonsumsi obat sesuai jadwal yang ditentukan.\n4. Tepat Cara: Melalui diminum, dioles, atau disuntik.\n5. Tepat Pasien: Obat dikonsumsi sesuai usia dan riwayat medis pasien."
                     android:textColor="#333333"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
                 <TextView
                     android:layout_width="match_parent"
@@ -95,7 +104,8 @@
                     android:text="Penggolongan Obat:"
                     android:textColor="#196EB0"
                     android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
                 <TextView
                     android:id="@+id/tvPenggolonganObat"
@@ -105,7 +115,8 @@
                     android:lineSpacingExtra="4dp"
                     android:text="• Obat Bebas (Lingkaran Hijau): Dapat dibeli tanpa resep dokter.\n• Obat Bebas Terbatas (Lingkaran Biru): Obat keras dengan tanda peringatan khusus.\n• Obat Keras (Lingkaran Merah dengan Huruf K): Wajib dengan resep dokter."
                     android:textColor="#333333"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             </LinearLayout>
 
@@ -120,7 +131,8 @@
                 android:text="Buka Jurnal Pengetahuan Obat (BPOM)"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
         </LinearLayout>
     </LinearLayout>

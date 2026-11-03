@@ -12,62 +12,54 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.example.projek_rafiraka.HalamanLogin
-import com.example.projek_rafiraka.Home.pertemuan_6.SixthActivity
+// Import LoginActivity dan R dari package utama projek
+import com.example.projek_rafiraka.LoginActivity
 import com.example.projek_rafiraka.R
-import com.example.projek_rafiraka.databinding.FragmentHomeBinding
+import com.example.projek_rafiraka.databinding.FragmentBerandaBinding
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class HomeFragment : Fragment() {
+class BerandaFragment : Fragment() {
 
-    private var _binding: FragmentHomeBinding? = null
+    private var _binding: FragmentBerandaBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        _binding = FragmentBerandaBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Home ObatKu"
-
         val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-        val username = sharedPref.getString("username", "User")
+        val username = sharedPref.getString("username", "Pengguna")
         binding.tvWelcome.text = "Selamat Datang, $username!"
 
-        binding.btnToDetail.setOnClickListener {
+        // Event Klik Tombol Detail Activity (DetailActivity berada dalam package yang sama: com.example.projek_rafiraka.Home)
+        binding.btnDetailActivity.setOnClickListener {
             val intent = Intent(requireContext(), DetailActivity::class.java)
             startActivity(intent)
         }
 
-        binding.btnToSixth.setOnClickListener {
-            val intent = Intent(requireContext(), SixthActivity::class.java)
-            startActivity(intent)
-        }
-
+        // Event Klik Tombol Logout dengan Konfirmasi Dialog
         binding.btnLogout.setOnClickListener {
             AlertDialog.Builder(requireContext())
-                .setTitle("Logout")
-                .setMessage("Apakah Anda yakin ingin keluar?")
+                .setTitle("Konfirmasi Logout")
+                .setMessage("Apakah Anda yakin ingin keluar dari aplikasi?")
                 .setPositiveButton("Ya") { dialog, _ ->
-                    sharedPref.edit().clear().apply()
-                    dialog.dismiss()
-
-                    val intent = Intent(requireContext(), HalamanLogin::class.java)
+                    sharedPref.edit().putBoolean("is_logged_in", false).apply()
+                    val intent = Intent(requireContext(), LoginActivity::class.java)
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
+                    dialog.dismiss()
                 }
                 .setNegativeButton("Batal") { dialog, _ ->
                     dialog.dismiss()
@@ -86,10 +78,11 @@ class HomeFragment : Fragment() {
         binding.containerObatList.removeAllViews()
 
         if (jsonArray.length() == 0) {
-            val tvEmpty = TextView(requireContext())
-            tvEmpty.text = "Belum ada obat yang ditambahkan."
-            tvEmpty.textSize = 14f
-            tvEmpty.setPadding(0, 16, 0, 16)
+            val tvEmpty = TextView(requireContext()).apply {
+                text = "Belum ada jadwal obat yang ditambahkan."
+                textSize = 14f
+                setPadding(0, 16, 0, 16)
+            }
             binding.containerObatList.addView(tvEmpty)
         } else {
             for (i in 0 until jsonArray.length()) {
@@ -99,7 +92,7 @@ class HomeFragment : Fragment() {
                 val waktu = item.getString("waktu")
                 val imageUriStr = item.optString("imageUri", "")
 
-                val cardView = layoutInflater.inflate(R.layout.item_obat_home, binding.containerObatList, false)
+                val cardView = layoutInflater.inflate(R.layout.item_obat, binding.containerObatList, false)
                 val tvNama = cardView.findViewById<TextView>(R.id.tvNamaObatCard)
                 val tvDetail = cardView.findViewById<TextView>(R.id.tvDetailObatCard)
                 val imgObat = cardView.findViewById<ImageView>(R.id.imgObatCard)
@@ -117,20 +110,18 @@ class HomeFragment : Fragment() {
                     }
                 }
 
-                // Checkbox sudah minum
                 cbSudah.setOnCheckedChangeListener { _, isChecked ->
                     if (isChecked) {
                         val currentTime = SimpleDateFormat("dd-MM-yyyy HH:mm", Locale.getDefault()).format(Date())
                         simpanKeRiwayat(nama, dosis, currentTime, imageUriStr)
-                        Toast.makeText(requireContext(), "Obat '$nama' dicatat sudah diminum!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), "Obat '$nama' telah diminum!", Toast.LENGTH_SHORT).show()
                     }
                 }
 
-                // Tombol Strip Hapus Obat dengan AlertDialog
                 btnHapus.setOnClickListener {
                     AlertDialog.Builder(requireContext())
                         .setTitle("Hapus Obat")
-                        .setMessage("Apakah Anda yakin ingin menghapus obat '$nama'?")
+                        .setMessage("Apakah Anda yakin ingin menghapus jadwal obat '$nama'?")
                         .setPositiveButton("Ya") { dialog, _ ->
                             hapusObatDariPref(i)
                             Toast.makeText(requireContext(), "Obat '$nama' berhasil dihapus!", Toast.LENGTH_SHORT).show()

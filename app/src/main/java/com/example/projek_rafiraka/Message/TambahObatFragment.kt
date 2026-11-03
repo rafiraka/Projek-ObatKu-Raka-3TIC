@@ -2,7 +2,6 @@ package com.example.projek_rafiraka.Message
 
 import android.app.TimePickerDialog
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,43 +12,42 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.example.projek_rafiraka.Home.HomeFragment
+
+// Import R dan MainActivity dari package utama
 import com.example.projek_rafiraka.R
-import com.example.projek_rafiraka.databinding.FragmentMessageBinding
+import com.example.projek_rafiraka.MainActivity
+// Import Binding sesuai dengan fragment_tambah_obat.xml
+import com.example.projek_rafiraka.databinding.FragmentTambahObatBinding
+
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
 import java.util.Calendar
 
-class MessageFragment : Fragment() {
+class TambahObatFragment : Fragment() {
 
-    private var _binding: FragmentMessageBinding? = null
+    private var _binding: FragmentTambahObatBinding? = null
     private val binding get() = _binding!!
     private var selectedImageUri: Uri? = null
 
-    // ActivityResultLauncher untuk galeri
+    // Mengambil foto dan menyimpannya langsung ke Internal Storage aplikasi
     private val getImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        uri?.let {
-            selectedImageUri = it
-            binding.imgPreviewObat.setImageURI(it)
-
-            // Izin akses URI agar bisa terus dibaca dari HomeFragment
-            try {
-                requireContext().contentResolver.takePersistableUriPermission(
-                    it,
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION
-                )
-            } catch (e: Exception) {
-                e.printStackTrace()
+        uri?.let { inputUri ->
+            val internalUri = saveImageToInternalStorage(inputUri)
+            if (internalUri != null) {
+                selectedImageUri = internalUri
+                binding.imgPreviewObat.setImageURI(internalUri)
+            } else {
+                Toast.makeText(requireContext(), "Gagal memuat foto obat", Toast.LENGTH_SHORT).show()
             }
         }
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentMessageBinding.inflate(inflater, container, false)
+        _binding = FragmentTambahObatBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -59,12 +57,10 @@ class MessageFragment : Fragment() {
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.title = "Tambah Obat"
 
-        // Klik tombol pilih foto
         binding.btnPilihFoto.setOnClickListener {
             getImage.launch("image/*")
         }
 
-        // Radio Button Frekuensi
         binding.rgFrekuensi.setOnCheckedChangeListener { _, checkedId ->
             when (checkedId) {
                 R.id.rb1x -> {
@@ -89,7 +85,6 @@ class MessageFragment : Fragment() {
         setupTimePicker(binding.etWaktu2)
         setupTimePicker(binding.etWaktu3)
 
-        // Tombol Simpan
         binding.btnSimpan.setOnClickListener {
             val nama = binding.etNamaObat.text.toString().trim()
             val dosis = binding.etDosisObat.text.toString().trim()
@@ -107,17 +102,16 @@ class MessageFragment : Fragment() {
             val imageUriString = selectedImageUri?.toString() ?: ""
 
             if (nama.isEmpty() || dosis.isEmpty() || waktuGabungan.isEmpty()) {
-                Toast.makeText(requireContext(), "Harap lengkapi nama, dosis, dan jam obat!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Harap isi nama, dosis, dan jam obat!", Toast.LENGTH_SHORT).show()
             } else {
                 simpanObatKePref(nama, dosis, waktuGabungan, imageUriString)
                 Toast.makeText(requireContext(), "Obat '$nama' berhasil disimpan!", Toast.LENGTH_SHORT).show()
-                pindahKeHome()
+                pindahKeBeranda()
             }
         }
 
-        // Tombol Batal
         binding.btnBatal.setOnClickListener {
-            pindahKeHome()
+            pindahKeBeranda()
         }
     }
 
@@ -127,7 +121,7 @@ class MessageFragment : Fragment() {
             val hour = calendar.get(Calendar.HOUR_OF_DAY)
             val minute = calendar.get(Calendar.MINUTE)
 
-            val timePickerDialog = TimePickerDialog(
+            TimePickerDialog(
                 requireContext(),
                 { _, selectedHour, selectedMinute ->
                     val timeString = String.format("%02d:%02d", selectedHour, selectedMinute)
@@ -136,8 +130,26 @@ class MessageFragment : Fragment() {
                 hour,
                 minute,
                 true
-            )
-            timePickerDialog.show()
+            ).show()
+        }
+    }
+
+    // Fungsi penolong untuk menyalin file gambar ke internal storage
+    private fun saveImageToInternalStorage(uri: Uri): Uri? {
+        return try {
+            val inputStream = requireContext().contentResolver.openInputStream(uri) ?: return null
+            val fileName = "obat_${System.currentTimeMillis()}.jpg"
+            val file = File(requireContext().filesDir, fileName)
+            val outputStream = FileOutputStream(file)
+
+            inputStream.copyTo(outputStream)
+            inputStream.close()
+            outputStream.close()
+
+            Uri.fromFile(file)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
         }
     }
 
@@ -157,17 +169,9 @@ class MessageFragment : Fragment() {
         sharedPref.edit().putString("daftar_obat_json", jsonArray.toString()).apply()
     }
 
-    private fun pindahKeHome() {
-        val baseActivity = activity as? com.example.projek_rafiraka.BaseActivity
-        if (baseActivity != null) {
-            baseActivity.supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, HomeFragment())
-                .commit()
-        } else {
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, HomeFragment())
-                .commit()
-        }
+    private fun pindahKeBeranda() {
+        val mainActivity = activity as? MainActivity
+        mainActivity?.navigateToTab(R.id.nav_beranda)
     }
 
     override fun onDestroyView() {

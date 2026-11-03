@@ -31,13 +31,13 @@
 
         <!-- BaseActivity (Halaman Utama Pertemuan 7) -->
         <activity
-            android:name=".BaseActivity"
+            android:name=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Halaman Login -->
         <activity
-            android:name=".HalamanLogin"
+            android:name=".LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 

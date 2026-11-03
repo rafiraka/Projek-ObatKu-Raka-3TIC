@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF"
     android:orientation="vertical"
-    tools:context=".Message.MessageFragment">
+    tools:context=".Message.TambahObatFragment">
 
     <!-- Toolbar Atas -->
     <androidx.appcompat.widget.Toolbar
@@ -15,7 +15,8 @@
         android:layout_height="?attr/actionBarSize"
         android:background="#196EB0"
         app:title="Tambah Obat"
-        app:titleTextColor="#FFFFFF" />
+        app:titleTextColor="#FFFFFF"
+        android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
     <ScrollView
         android:layout_width="match_parent"
@@ -25,7 +26,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="20dp"
+            android:fontFamily="@font/plus_jakarta_sans_bold">
 
             <!-- Pratinjau Foto Obat -->
             <TextView
@@ -34,7 +36,8 @@
                 android:text="Foto Obat"
                 android:textColor="#000000"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <ImageView
                 android:id="@+id/imgPreviewObat"
@@ -44,7 +47,8 @@
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_input_border"
                 android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_camera" />
+                android:src="@android:drawable/ic_menu_camera"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <Button
                 android:id="@+id/btnPilihFoto"
@@ -55,7 +59,8 @@
                 android:layout_marginTop="8dp"
                 android:text="Pilih Foto Obat"
                 android:textColor="#196EB0"
-                app:strokeColor="#196EB0" />
+                app:strokeColor="#196EB0"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <!-- Nama Obat -->
             <TextView
@@ -65,7 +70,8 @@
                 android:text="Nama Obat*"
                 android:textColor="#000000"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <EditText
                 android:id="@+id/etNamaObat"
@@ -75,7 +81,8 @@
                 android:background="@drawable/bg_input_border"
                 android:hint="Masukkan Nama Obat"
                 android:padding="12dp"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <!-- Dosis -->
             <TextView
@@ -85,7 +92,8 @@
                 android:text="Dosis*"
                 android:textColor="#000000"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <EditText
                 android:id="@+id/etDosisObat"
@@ -95,7 +103,8 @@
                 android:background="@drawable/bg_input_border"
                 android:hint="Masukkan Dosis Obat (misal: 1 Tablet)"
                 android:padding="12dp"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <!-- Berapa Kali Sehari -->
             <TextView
@@ -105,7 +114,8 @@
                 android:text="Aturan Minum (Berapa kali sehari?)*"
                 android:textColor="#000000"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <RadioGroup
                 android:id="@+id/rgFrekuensi"
@@ -145,7 +155,8 @@
                 android:text="Waktu Pengingat (Pilih Jam)*"
                 android:textColor="#000000"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <EditText
                 android:id="@+id/etWaktu1"
@@ -156,7 +167,8 @@
                 android:focusable="false"
                 android:hint="Jam Pertama (misal: 08:00 AM)"
                 android:padding="12dp"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <EditText
                 android:id="@+id/etWaktu2"
@@ -168,7 +180,8 @@
                 android:hint="Jam Kedua (misal: 02:00 PM)"
                 android:padding="12dp"
                 android:textSize="14sp"
-                android:visibility="gone" />
+                android:visibility="gone"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <EditText
                 android:id="@+id/etWaktu3"
@@ -180,7 +193,8 @@
                 android:hint="Jam Ketiga (misal: 08:00 PM)"
                 android:padding="12dp"
                 android:textSize="14sp"
-                android:visibility="gone" />
+                android:visibility="gone"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <!-- Tombol Batal & Simpan -->
             <LinearLayout
@@ -198,7 +212,8 @@
                     android:backgroundTint="#888888"
                     android:padding="12dp"
                     android:text="Batal"
-                    android:textColor="#FFFFFF" />
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
                 <Button
                     android:id="@+id/btnSimpan"
@@ -209,7 +224,8 @@
                     android:backgroundTint="#196EB0"
                     android:padding="12dp"
                     android:text="Simpan Obat"
-                    android:textColor="#FFFFFF" />
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"/>
             </LinearLayout>
 
         </LinearLayout>

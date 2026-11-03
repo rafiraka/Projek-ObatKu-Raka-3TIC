@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="#EBEBEB"
     android:orientation="vertical"
-    tools:context=".More.MoreFragment">
+    tools:context=".More.RiwayatFragment">
 
     <!-- Toolbar Atas -->
     <androidx.appcompat.widget.Toolbar
@@ -15,7 +15,8 @@
         android:layout_height="?attr/actionBarSize"
         android:background="#196EB0"
         app:title="Riwayat Minum Obat"
-        app:titleTextColor="#FFFFFF" />
+        app:titleTextColor="#FFFFFF"
+        android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -40,7 +41,8 @@
                     android:text="Obat Yang Sudah Diminum"
                     android:textColor="#196EB0"
                     android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
                 <Button
                     android:id="@+id/btnClearRiwayat"
@@ -50,7 +52,8 @@
                     android:layout_alignParentEnd="true"
                     android:text="Hapus Semua"
                     android:textColor="#D32F2F"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"/>
             </RelativeLayout>
 
             <!-- Container Daftar Riwayat -->
@@ -59,7 +62,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:orientation="vertical" />
+                android:orientation="vertical"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

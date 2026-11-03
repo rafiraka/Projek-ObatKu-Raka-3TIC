@@ -13,21 +13,20 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+// Import R dari package projek utama
 import com.example.projek_rafiraka.R
-import com.example.projek_rafiraka.databinding.FragmentMoreBinding
+import com.example.projek_rafiraka.databinding.FragmentRiwayatBinding
 import org.json.JSONArray
 
-class MoreFragment : Fragment() {
+class RiwayatFragment : Fragment() {
 
-    private var _binding: FragmentMoreBinding? = null
+    private var _binding: FragmentRiwayatBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentMoreBinding.inflate(inflater, container, false)
+        _binding = FragmentRiwayatBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -37,7 +36,6 @@ class MoreFragment : Fragment() {
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.title = "Riwayat Minum Obat"
 
-        // Tombol Hapus Semua Riwayat dengan AlertDialog Konfirmasi
         binding.btnClearRiwayat.setOnClickListener {
             val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
             val riwayatJsonStr = sharedPref.getString("riwayat_obat_json", "[]")
@@ -48,10 +46,10 @@ class MoreFragment : Fragment() {
             } else {
                 AlertDialog.Builder(requireContext())
                     .setTitle("Hapus Semua Riwayat")
-                    .setMessage("Apakah Anda yakin ingin menghapus semua riwayat minum obat?")
+                    .setMessage("Apakah Anda yakin ingin menghapus seluruh catatan riwayat?")
                     .setPositiveButton("Ya") { dialog, _ ->
                         sharedPref.edit().remove("riwayat_obat_json").apply()
-                        Toast.makeText(requireContext(), "Semua riwayat berhasil dihapus!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), "Seluruh riwayat berhasil dibersihkan!", Toast.LENGTH_SHORT).show()
                         dialog.dismiss()
                         muatRiwayatObat()
                     }
@@ -73,10 +71,11 @@ class MoreFragment : Fragment() {
         binding.containerRiwayatList.removeAllViews()
 
         if (jsonArray.length() == 0) {
-            val tvEmpty = TextView(requireContext())
-            tvEmpty.text = "Belum ada riwayat Obat yang diminum."
-            tvEmpty.textSize = 14f
-            tvEmpty.setPadding(0, 16, 0, 16)
+            val tvEmpty = TextView(requireContext()).apply {
+                text = "Belum ada riwayat obat yang diminum."
+                textSize = 14f
+                setPadding(0, 16, 0, 16)
+            }
             binding.containerRiwayatList.addView(tvEmpty)
         } else {
             for (i in 0 until jsonArray.length()) {
@@ -86,14 +85,13 @@ class MoreFragment : Fragment() {
                 val waktuRealtime = item.getString("waktuRealtime")
                 val imageUriStr = item.optString("imageUri", "")
 
-                val cardView = layoutInflater.inflate(R.layout.item_obat_home, binding.containerRiwayatList, false)
+                val cardView = layoutInflater.inflate(R.layout.item_obat, binding.containerRiwayatList, false)
                 val tvNama = cardView.findViewById<TextView>(R.id.tvNamaObatCard)
                 val tvDetail = cardView.findViewById<TextView>(R.id.tvDetailObatCard)
                 val imgObat = cardView.findViewById<ImageView>(R.id.imgObatCard)
                 val cbSudah = cardView.findViewById<CheckBox>(R.id.cbSudahMinum)
                 val btnHapus = cardView.findViewById<TextView>(R.id.btnHapusObat)
 
-                // Di riwayat: Checkbox tercentang & nonaktif, tombol strip/hapus disembunyikan
                 cbSudah.isChecked = true
                 cbSudah.isEnabled = false
                 btnHapus.visibility = View.GONE

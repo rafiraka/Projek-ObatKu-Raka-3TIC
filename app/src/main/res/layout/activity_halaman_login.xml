@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".HalamanLogin"
+    tools:context=".LoginActivity"
     android:background="@color/primary_obatku">
 
     <!-- MaterialCardView Pembungkus Konten Login -->
@@ -21,7 +21,8 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        android:fontFamily="@font/plus_jakarta_sans_bold">
 
         <!-- ConstraintLayout di Dalam Card untuk Menyusun Elemen -->
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -57,7 +58,8 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/imageButton5" />
+                app:layout_constraintTop_toBottomOf="@+id/imageButton5"
+                />
 
             <!-- 3. Input Username -->
             <EditText
@@ -66,14 +68,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:ems="10"
-                android:fontFamily="@font/fontbaru3"
                 android:hint="Masukkan Username"
                 android:textColor="@color/text_dark"
                 android:textColorHint="#881E293B"
                 android:inputType="text"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/textView" />
+                app:layout_constraintTop_toBottomOf="@+id/textView"
+                android:fontFamily="@font/plus_jakarta_sans_bold"/>
 
             <!-- 4. Input Password -->
             <EditText
@@ -82,7 +84,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:ems="10"
-                android:fontFamily="@font/fontbaru3"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
                 android:hint="Masukkan Password"
                 android:textColor="@color/text_dark"
                 android:textColorHint="#881E293B"
