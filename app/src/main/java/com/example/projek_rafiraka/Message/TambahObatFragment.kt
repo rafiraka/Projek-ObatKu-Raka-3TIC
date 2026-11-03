@@ -134,7 +134,7 @@ class TambahObatFragment : Fragment() {
         }
     }
 
-    // Fungsi penolong untuk menyalin file gambar ke internal storage
+    // berFungsi penolong untuk menyalin file gambar ke internal storage
     private fun saveImageToInternalStorage(uri: Uri): Uri? {
         return try {
             val inputStream = requireContext().contentResolver.openInputStream(uri) ?: return null
