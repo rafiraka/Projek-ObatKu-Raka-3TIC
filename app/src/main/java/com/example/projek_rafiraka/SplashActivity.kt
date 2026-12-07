@@ -6,33 +6,18 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
-import com.example.projek_rafiraka.databinding.ActivitySplashBinding
+import com.example.projek_rafiraka.tutorial.TutorialActivity
 
 class SplashActivity : AppCompatActivity() {
-
-    private lateinit var binding: ActivitySplashBinding
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivitySplashBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(R.layout.activity_splash)
 
-        // Jeda 2 detik lalu cek status login dari SharedPreferences
         Handler(Looper.getMainLooper()).postDelayed({
-            val sharedPref = getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-            val isLoggedIn = sharedPref.getBoolean("isLoggedIn", false)
-
-            // Menggunakan ekspresi 'if' ringkas sesuai modul Pertemuan 7
-            val targetClass = if (isLoggedIn) MainActivity::class.java else LoginActivity::class.java
-            val intent = Intent(this, targetClass)
-
-            if (isLoggedIn) {
-                val username = sharedPref.getString("username", "")
-                intent.putExtra("nama", username)
-            }
-
+            // Selalu buka TutorialActivity terlebih dahulu setelah Splash Screen
+            val intent = Intent(this, TutorialActivity::class.java)
             startActivity(intent)
-            finish() // Tutup SplashActivity agar tidak bisa di-back
+            finish()
         }, 2000)
     }
 }
