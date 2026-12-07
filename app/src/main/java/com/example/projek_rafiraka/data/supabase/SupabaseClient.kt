@@ -7,16 +7,21 @@ import retrofit2.converter.gson.GsonConverterFactory
 object SupabaseClient {
 
     private const val BASE_URL = "https://uptgblovmiblhrxszocz.supabase.co/rest/v1/"
-    private const val API_KEY = "sb_secret_xaqNM4j4wTkrQjLDLMP9qw_WdbAdkuC"
+    private const val API_KEY = "sb_publishable_UgWsUha-4Lu86auIJNsAYA_5WUoZ347"
 
     private val okHttpClient = OkHttpClient.Builder()
         .addInterceptor { chain ->
-            val request = chain.request().newBuilder()
+            val requestBuilder = chain.request().newBuilder()
                 .addHeader("apikey", API_KEY)
-                .addHeader("Authorization", "Bearer $API_KEY")
                 .addHeader("Content-Type", "application/json")
-                .build()
-            chain.proceed(request)
+                .addHeader("Prefer", "return=representation")
+
+            // Hanya tambahkan header Authorization Bearer jika menggunakan kunci JWT klasik (eyJ...)
+            if (API_KEY.startsWith("eyJ")) {
+                requestBuilder.addHeader("Authorization", "Bearer $API_KEY")
+            }
+
+            chain.proceed(requestBuilder.build())
         }
         .build()
 

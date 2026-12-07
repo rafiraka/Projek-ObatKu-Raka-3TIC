@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,6 +27,7 @@ import com.example.projek_rafiraka.data.AppDatabase
 import com.example.projek_rafiraka.data.entity.CatatanEntity
 import com.example.projek_rafiraka.databinding.FragmentTambahObatBinding
 import com.example.projek_rafiraka.notification.AlarmHelper
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -243,7 +245,12 @@ class TambahObatFragment : Fragment() {
         imageUri: String
     ) {
         binding.btnSimpan.isEnabled = false
+        binding.btnSimpan.text = "MENYIMPAN..."
         val appContext = requireContext().applicationContext
+        val editModeSaatIni = isEditMode
+        val supabaseIdSaatIni = existingSupabaseId
+        val oldNamaSaatIni = oldNamaObat
+        val oldWaktuSaatIni = oldWaktuObat
 
         viewLifecycleOwner.lifecycleScope.launch {
             // 1. Simpan ke Room Database Lokal (SQLite) di Thread IO
@@ -252,7 +259,7 @@ class TambahObatFragment : Fragment() {
                     val db = AppDatabase.getInstance(appContext)
                     db.catatanDao().insert(
                         CatatanEntity(
-                            judul = if (isEditMode) "$nama (Diperbarui)" else nama,
+                            judul = if (editModeSaatIni) "$nama (Diperbarui)" else nama,
                             isi = "Dosis: $dosis • Jadwal: $waktu ($anjuran)",
                             kategori = kategori
                         )
@@ -262,54 +269,72 @@ class TambahObatFragment : Fragment() {
                 }
             }
 
-            // 2. Simpan (POST) atau Update (PATCH) ke Cloud Supabase
-            var finalSupabaseId = existingSupabaseId
-            var statusInfo = "Tersimpan di Lokal (Offline)"
+            // 2. Simpan / Update ke SharedPreferences secara instan
+            simpanAtauUpdatePref(nama, dosis, waktu, anjuran, kategori, imageUri, supabaseIdSaatIni)
 
-            try {
-                val obatCloud = ObatSupabase(
-                    namaObat = nama,
-                    kategori = kategori,
-                    dosis = dosis,
-                    keterangan = "Jadwal: $waktu ($anjuran)"
-                )
-
-                if (isEditMode && existingSupabaseId != -1) {
-                    val response = SupabaseClient.api.updateObat("eq.$existingSupabaseId", obatCloud)
-                    statusInfo = if (response.isSuccessful) {
-                        "Berhasil diperbarui di Lokal & Cloud Supabase!"
-                    } else {
-                        "Diperbarui di Lokal (Cloud gagal: ${response.code()})"
-                    }
-                } else {
-                    val response = SupabaseClient.api.insertObat(obatCloud)
-                    if (response.isSuccessful) {
-                        finalSupabaseId = response.body()?.firstOrNull()?.id ?: -1
-                        statusInfo = "Tersimpan di Lokal & Cloud Supabase!"
-                    } else {
-                        statusInfo = "Tersimpan di Lokal (Cloud gagal: ${response.code()})"
-                    }
-                }
-            } catch (e: Exception) {
-                statusInfo = "Tersimpan di Lokal (Mode Offline)"
-            }
-
-            // 3. Simpan / Update ke SharedPreferences beserta supabaseId-nya
-            simpanAtauUpdatePref(nama, dosis, waktu, anjuran, kategori, imageUri, finalSupabaseId)
-
-            // 4. Batalkan alarm lama jika mode edit, lalu jadwalkan alarm pengingat baru
-            if (isEditMode && oldNamaObat.isNotEmpty() && oldWaktuObat.isNotEmpty()) {
-                AlarmHelper.batalkanSemuaJam(appContext, oldNamaObat, oldWaktuObat)
+            // 3. Batalkan alarm lama jika mode edit, lalu jadwalkan alarm pengingat baru
+            if (editModeSaatIni && oldNamaSaatIni.isNotEmpty() && oldWaktuSaatIni.isNotEmpty()) {
+                AlarmHelper.batalkanSemuaJam(appContext, oldNamaSaatIni, oldWaktuSaatIni)
             }
             AlarmHelper.jadwalkanSemuaJam(appContext, nama, dosis, anjuran, waktu)
 
+            // 4. Langsung tampilkan pesan berhasil & pindah ke Beranda tanpa menunggu timeout jaringan
             if (isAdded) {
-                Toast.makeText(requireContext(), "Obat '$nama': $statusInfo", Toast.LENGTH_LONG).show()
+                Toast.makeText(requireContext(), "Jadwal obat '$nama' berhasil disimpan!", Toast.LENGTH_SHORT).show()
                 resetForm()
+                binding.btnSimpan.text = "SIMPAN OBAT"
                 binding.btnSimpan.isEnabled = true
                 pindahKeBeranda()
             }
+
+            // 5. Sinkronisasi ke Cloud Supabase di latar belakang dengan diagnostik Logcat
+            CoroutineScope(Dispatchers.IO).launch {
+                try {
+                    Log.d("SUPABASE_SYNC", "Mulai mengirim obat '$nama' ke Supabase...")
+                    val obatCloud = ObatSupabase(
+                        namaObat = nama,
+                        kategori = kategori,
+                        dosis = dosis,
+                        keterangan = "Jadwal: $waktu ($anjuran)"
+                    )
+
+                    val response = if (editModeSaatIni && supabaseIdSaatIni != -1) {
+                        SupabaseClient.api.updateObat("eq.$supabaseIdSaatIni", obatCloud)
+                    } else {
+                        SupabaseClient.api.insertObat(obatCloud)
+                    }
+
+                    if (response.isSuccessful) {
+                        Log.d("SUPABASE_SYNC", "SUKSES MASUK KE SUPABASE: ${response.body()}")
+                        val newId = response.body()?.firstOrNull()?.id ?: -1
+                        if (!editModeSaatIni && newId != -1) {
+                            updateSupabaseIdDiPref(appContext, nama, waktu, newId)
+                        }
+                    } else {
+                        val errorText = response.errorBody()?.string()
+                        Log.e("SUPABASE_SYNC", "GAGAL HTTP ${response.code()}: $errorText")
+                    }
+                } catch (e: Exception) {
+                    Log.e("SUPABASE_SYNC", "ERROR JARINGAN: ${e.message}", e)
+                }
+            }
         }
+    }
+
+    private fun updateSupabaseIdDiPref(context: Context, nama: String, waktu: String, newSupabaseId: Int) {
+        val sharedPref = context.getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        val existingJson = sharedPref.getString("daftar_obat_json", "[]")
+        val jsonArray = JSONArray(existingJson)
+
+        for (i in 0 until jsonArray.length()) {
+            val item = jsonArray.getJSONObject(i)
+            if (item.getString("nama") == nama && item.getString("waktu") == waktu) {
+                item.put("supabaseId", newSupabaseId)
+                jsonArray.put(i, item)
+                break
+            }
+        }
+        sharedPref.edit().putString("daftar_obat_json", jsonArray.toString()).apply()
     }
 
     private fun simpanAtauUpdatePref(
