@@ -62,7 +62,7 @@ class ObatReminderReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val pesan = "Pukul $jam • Dosis: $dosis ($anjuran). Segera minum obat Anda!"
+        val pesan = "Pukul $jam • Dosis: $dosis ($anjuran). Segera minum obat Anda!!"
 
         val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.mipmap.ic_launcher)
